@@ -11,28 +11,28 @@
 }
 
 :root {
-  --bg-deep: #111113;
-  --bg-primary: #18181b;
-  --bg-elevated: #1e1e22;
-  --bg-surface: #252529;
-  --bg-card: rgba(37, 37, 41, 0.6);
+  --bg-deep: #f5f1eb;
+  --bg-primary: #faf8f4;
+  --bg-elevated: #ffffff;
+  --bg-surface: #f0ece5;
+  --bg-card: rgba(255, 255, 255, 0.75);
 
-  --text-primary: #ece8e1;
-  --text-secondary: #a09b93;
-  --text-muted: #6b6762;
-  --text-dim: #4a4743;
+  --text-primary: #2a2520;
+  --text-secondary: #6b6356;
+  --text-muted: #9a9184;
+  --text-dim: #bfb8ad;
 
-  --accent: #c9a96e;
-  --accent-soft: rgba(201, 169, 110, 0.15);
-  --accent-hover: #ddc08a;
-  --accent-glow: rgba(201, 169, 110, 0.08);
+  --accent: #b8933a;
+  --accent-soft: rgba(184, 147, 58, 0.1);
+  --accent-hover: #9a7a2e;
+  --accent-glow: rgba(184, 147, 58, 0.06);
 
-  --sage: #8a9a7b;
-  --sage-soft: rgba(138, 154, 123, 0.12);
+  --sage: #5a7a4a;
+  --sage-soft: rgba(90, 122, 74, 0.08);
 
-  --border: rgba(236, 232, 225, 0.06);
-  --border-visible: rgba(236, 232, 225, 0.1);
-  --border-accent: rgba(201, 169, 110, 0.2);
+  --border: rgba(42, 37, 32, 0.06);
+  --border-visible: rgba(42, 37, 32, 0.1);
+  --border-accent: rgba(184, 147, 58, 0.25);
 
   --font-display: "Cormorant Garamond", "Georgia", serif;
   --font-body: "DM Sans", system-ui, sans-serif;
@@ -62,7 +62,7 @@ body::after {
   content: "";
   position: fixed;
   inset: 0;
-  opacity: 0.022;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 200px;
@@ -80,7 +80,7 @@ body::before {
   height: 60vw;
   background: radial-gradient(
     circle,
-    rgba(201, 169, 110, 0.03) 0%,
+    rgba(184, 147, 58, 0.04) 0%,
     transparent 70%
   );
   pointer-events: none;
@@ -159,7 +159,7 @@ p {
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--page-pad);
-  background: rgba(17, 17, 19, 0.85);
+  background: rgba(245, 241, 235, 0.88);
   backdrop-filter: blur(20px) saturate(1.2);
   border-bottom: 1px solid var(--border);
 }
@@ -336,7 +336,7 @@ p {
 .card:hover {
   transform: translateY(-3px);
   border-color: var(--border-accent);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3),
+  box-shadow: 0 12px 40px rgba(42, 37, 32, 0.08),
     0 0 0 1px var(--border-accent);
 }
 
@@ -363,19 +363,19 @@ p {
 }
 
 .badge:hover {
-  background: rgba(201, 169, 110, 0.22);
-  border-color: rgba(201, 169, 110, 0.3);
+  background: rgba(184, 147, 58, 0.15);
+  border-color: rgba(184, 147, 58, 0.3);
 }
 
 .badge--sage {
   background: var(--sage-soft);
   color: var(--sage);
-  border-color: rgba(138, 154, 123, 0.15);
+  border-color: rgba(90, 122, 74, 0.15);
 }
 
 .badge--sage:hover {
-  background: rgba(138, 154, 123, 0.2);
-  border-color: rgba(138, 154, 123, 0.3);
+  background: rgba(90, 122, 74, 0.12);
+  border-color: rgba(90, 122, 74, 0.25);
 }
 
 /* ---- Button ---- */
@@ -402,7 +402,7 @@ p {
   color: var(--bg-deep);
   background: var(--accent-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 20px rgba(201, 169, 110, 0.25);
+  box-shadow: 0 4px 20px rgba(184, 147, 58, 0.2);
 }
 
 .btn--outline {
@@ -481,7 +481,7 @@ p {
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: grayscale(0.15) contrast(1.05);
+  filter: grayscale(0.1) contrast(1.02);
   transition: filter 0.5s ease;
 }
 
@@ -520,7 +520,7 @@ p {
   object-fit: cover;
   display: block;
   aspect-ratio: 4 / 3;
-  filter: grayscale(0.15) contrast(1.05);
+  filter: grayscale(0.1) contrast(1.02);
   transition: filter 0.5s ease;
 }
 
@@ -552,7 +552,7 @@ p {
 .wordcloud-container img {
   width: 100%;
   display: block;
-  mix-blend-mode: lighten;
+  mix-blend-mode: multiply;
 }
 
 .wordcloud-fade {
@@ -603,6 +603,25 @@ p {
   display: block;
 }
 
+.pdf-embed--mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .pdf-embed--native {
+    display: none;
+  }
+
+  .pdf-embed--mobile {
+    display: block;
+  }
+
+  .pdf-embed--mobile iframe {
+    height: 80vh;
+    min-height: 500px;
+  }
+}
+
 /* ---- Fade-in animation system ---- */
 
 .fade-in {
@@ -639,7 +658,7 @@ p {
     flex-direction: column;
     padding: 1.5rem var(--page-pad);
     gap: 1rem;
-    background: rgba(17, 17, 19, 0.97);
+    background: rgba(245, 241, 235, 0.97);
     backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border);
   }

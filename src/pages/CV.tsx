@@ -17,14 +17,20 @@ export default function CV() {
           className="fade-in fade-in-delay-2"
           style={{ display: "flex", gap: "1rem", marginBottom: "2.5rem" }}
         >
-          <a href="/kristal-cv.pdf" download className="btn">
+          <a href="/cv.pdf" download className="btn">
             <span>Download PDF</span>
             <span style={{ fontSize: "1rem" }}>&darr;</span>
           </a>
         </div>
 
-        <div className="pdf-embed fade-in fade-in-delay-3">
-          <iframe src="/kristal-cv.pdf" title="Ariella Kristal CV" />
+        <div className="pdf-embed pdf-embed--native fade-in fade-in-delay-3">
+          <iframe src="/cv.pdf" title="Ariella Kristal CV" />
+        </div>
+        <div className="pdf-embed pdf-embed--mobile fade-in fade-in-delay-3">
+          <iframe
+            src="https://docs.google.com/gview?embedded=true&url=https://ariella-website.vercel.app/cv.pdf"
+            title="Ariella Kristal CV"
+          />
         </div>
       </section>
     </div>
